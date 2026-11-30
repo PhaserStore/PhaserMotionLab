@@ -4264,7 +4264,7 @@
   // rather than compounding it, so calling it every frame is safe
   // and cannot drift even if an early-return path ever skips a
   // matching "restore".
-  const CANVAS_FX_OVERSAMPLE = 1;
+  const CANVAS_FX_OVERSAMPLE = 2;
 
 // Canvas sety se sdílejí přes pool. Každá aktivní vrstva si set
 // dočasně vypůjčí; po deaktivaci efektu se vrátí do poolu.
