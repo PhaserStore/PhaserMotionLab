@@ -4334,9 +4334,10 @@ function _releaseGenericFxCanvasSet(layer) {
   function _ensureWeirdCanvases(layer) {
   _acquireGenericFxCanvasSet(layer);
 
-  // 1× rozlišení: buffer odpovídá přirozeným rozměrům vrstvy.
-  const W = Math.max(1, layer.natW | 0);
-  const H = Math.max(1, layer.natH | 0);
+  // Buffer je fyzicky oversamplovaný (CANVAS_FX_OVERSAMPLE×); logika
+  // uvnitř pracuje v natW/natH jednotkách přes setTransform (viz výše).
+  const W = Math.max(1, (layer.natW | 0) * CANVAS_FX_OVERSAMPLE);
+  const H = Math.max(1, (layer.natH | 0) * CANVAS_FX_OVERSAMPLE);
   const buffers = layer._genericFxBuffers;
 
   for (const canvas of [buffers.source, buffers.output, buffers.intermediate]) {
