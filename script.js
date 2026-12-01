@@ -14982,6 +14982,7 @@ function applyPixelSweep(source, params, output) {
     // their browser actually does.
     const videoConfig = {
       codec, width: W, height: H, bitrate, framerate: fps,
+      bitrateMode: "constant",
       latencyMode: "quality",
       avc: { format: "avc" },
     };
