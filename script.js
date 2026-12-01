@@ -15290,9 +15290,9 @@ function applyPixelSweep(source, params, output) {
   // Adaptive bitrate — the old 12/16 Mbps was excessive and produced huge
   // files. Recommended range for 1080p Instagram content is 5-9 Mbps.
   function bitrateFor(quality) {
-    if (quality === "ultra") return 9_000_000;
-    if (quality === "2x")    return 14_000_000;
-    return 5_000_000; // "high" default
+    if (quality === "ultra") return 24_000_000;
+    if (quality === "2x")    return 32_000_000;
+    return 16_000_000; // "high" default
   }
   // Estimated output size (bytes) = bitrate * duration / 8.
   function estimatedSizeBytes() {
