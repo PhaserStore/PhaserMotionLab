@@ -10364,10 +10364,7 @@ layer._exportRasterCanvas = null;
       } catch (e) {}
       // Prefetch a rolling window ahead of the current position.  Also
       // clamp so we don't chase a pts that doesn't exist.
-      const srcOut = Math.min(L.srcOutPoint || L.videoDuration || 0, lastValid || Infinity);
-      const ahead = tSource + 0.5;
-      if (ahead < srcOut) L.videoSource.getFrameAtSourceTime(ahead).catch(() => {});
-    }));
+      }));
   }
 
   /* S2 — after rasterizeAll, redirect WebCodecs video layers'
