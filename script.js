@@ -2190,6 +2190,10 @@
         source.close();
         diag.finalPath = "webcodecs";
         step("→ WEBCODECS active (registering asset)", null);
+        if (!assets.some((a) => a.kind === "VIDEO")) {
+          EXPORTOPTS.fps = Math.round(source.frameRate) || EXPORTOPTS.fps;
+          STATE.fps = EXPORTOPTS.fps;
+        }
         registerAsset(file.name, "VIDEO", img, dataUrl, {
           natW: source.width, natH: source.height, complex: false,
           arrayBuffer,                         // shared source of truth
