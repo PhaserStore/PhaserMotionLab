@@ -490,11 +490,26 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
 .switch { display: inline-flex; align-items: center; cursor: pointer; margin-left: auto; }
 .switch input { display: none; }
 .switch-track { width: 34px; height: 19px; border-radius: 0; background: var(--panel-3); border: 1px solid var(--border); position: relative; transition: background var(--fast); }
-.switch-thumb { position: absolute; top: 1px; left: 1px; width: 15px; height: 15px; border-radius: 50%; background: var(--text-2); transition: transform var(--fast), background var(--fast); }
-.switch input:checked + .switch-track { background: var(--accent-soft); border-color: var(--accent); }
-.switch input:checked + .switch-track .switch-thumb { transform: translateX(15px); background: var(--accent); }
+.switch-thumb { position: absolute; top: 1px; left: 1px; width: 15px; height: 15px; border-radius: 0; background: #777780; transition: transform var(--fast), background var(--fast); }
+.switch input:checked + .switch-track { background: rgba(255,106,0,0.12); border-color: var(--slider-orange); }
+.switch input:checked + .switch-track .switch-thumb { transform: translateX(15px); background: var(--slider-orange); }
 .switch-inline { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 12px; color: var(--text-2); }
-.switch-inline input { accent-color: var(--accent); width: 15px; height: 15px; }
+/* Thin orange check marks, square checkbox controls. */
+.switch-inline input[type="checkbox"], input[type="checkbox"]:not(#audioReactiveToggle) {
+  appearance: none; -webkit-appearance: none;
+  width: 15px; height: 15px; flex-shrink: 0;
+  border: 1px solid #777780; border-radius: 0;
+  background: #fff; display: inline-grid; place-content: center;
+  vertical-align: middle; cursor: pointer;
+}
+.switch-inline input[type="checkbox"]:checked, input[type="checkbox"]:not(#audioReactiveToggle):checked {
+  background-color: var(--slider-orange); border-color: var(--slider-orange);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.2 6.5 11.4 13 4.5' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: center; background-size: 100% 100%;
+}
+.switch-inline input[type="checkbox"]:focus-visible, input[type="checkbox"]:not(#audioReactiveToggle):focus-visible { outline: 2px solid var(--slider-orange); outline-offset: 2px; }
+.switch-inline input[type="checkbox"]:disabled, input[type="checkbox"]:not(#audioReactiveToggle):disabled { opacity: .45; cursor: not-allowed; }
+
 
 .beat-meter { display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; padding: 11px; border-radius: 0; background: rgba(0,0,0,0.28); border: 1px solid var(--border); }
 .m-row { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 9px; }
