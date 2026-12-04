@@ -1174,6 +1174,10 @@ body.focus-mode .status-bar { display: none !important; }
 .sub-head { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin: 16px 0 6px; }
 
 /* Mixer color labels */
+/* Audio mixer: keep numeric values on their own row above each slider. */
+.controls:has(.mix-lbl) { gap: 24px; }
+.controls:has(.mix-lbl) .control { row-gap: 15px; }
+.controls:has(.mix-lbl) .control input[type="range"] { grid-column: 1 / -1; min-width: 0; }
 .mix-lbl { display: inline-flex; align-items: center; gap: 6px; }
 .mix-lbl::before { content: ""; width: 8px; height: 8px; border-radius: 0; }
 .mix-music::before { background: #2FB6E6; }
