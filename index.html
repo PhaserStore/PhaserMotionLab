@@ -1014,6 +1014,29 @@ Shift+F — Fit timeline · F — Fit canvas">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="focusHint">Focus mode — press H to show timeline</div>
 
+  <!-- Keep every range track in sync with its thumb, including Mixer and Timeline Zoom. -->
+  <script>
+  (() => {
+    function paintRange(el) {
+      if (!(el instanceof HTMLInputElement) || el.type !== 'range') return;
+      const min = Number(el.min || 0);
+      const max = Number(el.max || 100);
+      const value = Number(el.value);
+      if (![min, max, value].every(Number.isFinite)) return;
+      const pct = max > min ? Math.max(0, Math.min(100, (value - min) / (max - min) * 100)) : 0;
+      el.style.setProperty('--pct', pct + '%');
+    }
+    const paintAll = () => document.querySelectorAll('input[type="range"]').forEach(paintRange);
+    document.addEventListener('input', e => paintRange(e.target), true);
+    document.addEventListener('change', e => paintRange(e.target), true);
+    // Other editor code can set .value programmatically without firing input.
+    // Refresh at a modest interval so those updates remain visually synchronized.
+    document.addEventListener('DOMContentLoaded', () => {
+      paintAll();
+      setInterval(paintAll, 250);
+    });
+  })();
+  </script>
 <script src="script.js"></script>
 </body>
 </html>
