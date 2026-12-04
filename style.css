@@ -941,7 +941,7 @@ body.focus-mode .status-bar { display: none !important; }
   overflow: hidden; transition: filter var(--fast), box-shadow var(--fast);
 }
 .tl-clip:hover { filter: brightness(1.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); }
-.tl-clip.selected { filter: brightness(1.1); border-color: #E5E7EB; box-shadow: 0 0 0 1px #E5E7EB; }
+.tl-clip.selected { filter: brightness(1.1); border-color: #E5E7EB; box-shadow: none; }
 .tl-clip.dragging { cursor: grabbing; }
 .tl-clip-label {
   font-size: 10px; color: #fff; padding: 0 9px;
