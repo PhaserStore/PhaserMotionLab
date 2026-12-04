@@ -934,7 +934,7 @@ body.focus-mode .status-bar { display: none !important; }
 .tl-track { position: relative; height: 40px; border-bottom: 1px solid #29313A; display: flex; align-items: center; }
 .tl-track:hover { background: rgba(229,231,235,0.035); }
 .tl-clip {
-  --clip-color: #D97706;
+  --clip-color: #376B9A;
   position: absolute; height: 20px; border-radius: 0;
   background: var(--clip-color); border: 1px solid rgba(0,0,0,.32);
   color: #fff; cursor: grab; display: flex; align-items: center;
@@ -951,16 +951,16 @@ body.focus-mode .status-bar { display: none !important; }
 }
 /* Color roles. Classes must be present on the clip for the role to apply. */
 .tl-clip.video { --clip-color: #8B2E25; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
-.tl-clip.image, .tl-clip.media { --clip-color: #D97706; }
-.tl-clip.audio, .tl-clip.audio.music { --clip-color: #EAB308; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
-.tl-clip.text, .tl-clip.title { --clip-color: #84A645; }
-.tl-clip.shape, .tl-clip.solid { --clip-color: #3BAFA9; }
-.tl-clip.adjustment, .tl-clip.grade { --clip-color: #0E9DB7; }
-.tl-clip.fx, .tl-clip.effect { --clip-color: #2563EB; }
-.tl-clip.composition, .tl-clip.comp { --clip-color: #0B3D91; }
+.tl-clip.image, .tl-clip.media { --clip-color: #376B9A; background: var(--clip-color); }
+.tl-clip.audio, .tl-clip.audio.music { --clip-color: #A58B46; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
+.tl-clip.text, .tl-clip.title { --clip-color: #7775A1; }
+.tl-clip.shape, .tl-clip.solid { --clip-color: #458C79; background: var(--clip-color); }
+.tl-clip.adjustment, .tl-clip.grade { --clip-color: #347F91; }
+.tl-clip.fx, .tl-clip.effect { --clip-color: #586DAD; }
+.tl-clip.composition, .tl-clip.comp { --clip-color: #344C83; }
 .tl-clip.marker, .tl-clip.other { --clip-color: #061A40; }
-.tl-clip.audio.sfx { --clip-color: #2563EB; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
-.tl-clip.audio.voice { --clip-color: #84A645; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
+.tl-clip.audio.sfx { --clip-color: #586DAD; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
+.tl-clip.audio.voice { --clip-color: #7775A1; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
 .tl-audio-tracks .tl-track { background: rgba(0,0,0,.14); }
 .tl-clip.audio.muted { background: #1F2937; border-color: #1F2937; opacity: .55; filter: none; }
 /* Visual handles stay subtle but retain their original 14px hit areas. */
@@ -972,7 +972,7 @@ body.focus-mode .status-bar { display: none !important; }
 .tl-clip.selected > .tl-handle { background: rgba(255,255,255,.2); }
 .tl-handle:hover { background: rgba(255,255,255,.28); }
 /* Compact event bars keep their special placement and hit targets. */
-.tl-clip.event { --clip-color: #2563EB; height: 14px; top: 22px;
+.tl-clip.event { --clip-color: #586DAD; height: 14px; top: 22px;
   background: var(--clip-color); border-color: rgba(0,0,0,.32); border-radius: 0; }
 .tl-clip.event .tl-handle { width: 10px; }
 .tl-clip.event .tl-clip-label { font-size: 9px; padding: 0 5px; }
