@@ -438,7 +438,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
 .control input[type="range"],
 .tl-zoom input[type="range"] {
   -webkit-appearance: none; appearance: none;
-  height: 5px; border-radius: 0; cursor: pointer;
+  height: 1px; border-radius: 0; cursor: pointer;
   background: linear-gradient(to right, var(--slider-orange) 0%, var(--slider-orange) var(--pct, 50%), var(--slider-track) var(--pct, 50%), var(--slider-track) 100%);
   outline: none;
 }
@@ -446,21 +446,21 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
 .control input[type="range"]::-webkit-slider-thumb,
 .tl-zoom input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
-  width: 20px; height: 20px; border: 0; border-radius: 0;
+  width: 10px; height: 10px; border: 0; border-radius: 0;
   background: var(--slider-orange); box-shadow: none;
   transition: transform var(--fast);
 }
 .control input[type="range"]::-moz-range-thumb,
 .tl-zoom input[type="range"]::-moz-range-thumb {
-  width: 20px; height: 20px; border: 0; border-radius: 0;
+  width: 10px; height: 10px; border: 0; border-radius: 0;
   background: var(--slider-orange); box-shadow: none;
 }
 .control input[type="range"]::-webkit-slider-thumb:hover,
 .tl-zoom input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.08); }
 .control input[type="range"]::-moz-range-progress,
-.tl-zoom input[type="range"]::-moz-range-progress { background: var(--slider-orange); height: 5px; }
+.tl-zoom input[type="range"]::-moz-range-progress { background: var(--slider-orange); height: 1px; }
 .control input[type="range"]::-moz-range-track,
-.tl-zoom input[type="range"]::-moz-range-track { background: var(--slider-track); height: 5px; }
+.tl-zoom input[type="range"]::-moz-range-track { background: var(--slider-track); height: 1px; }
 
 .prop-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .color-cell { display: flex; align-items: center; gap: 9px; }
@@ -995,7 +995,7 @@ body.focus-mode .status-bar { display: none !important; }
    pseudo-element itself gets pointer-events auto because the parent
    is disabled (line above) to let clicks pass through the vertical
    line down to the tracks. */
-.tl-playhead::before { content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 0; background: var(--slider-orange); box-shadow: 0 0 10px rgba(255,106,0,0.25); pointer-events: auto; cursor: grab; }
+.tl-playhead::before { content: ""; position: absolute; top: -5px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 0; background: var(--slider-orange); box-shadow: 0 0 10px rgba(255,106,0,0.25); pointer-events: auto; cursor: grab; }
 .tl-playhead.is-scrubbing::before { cursor: grabbing; transform: translateX(-50%) scale(1.15); }
 /* Wider invisible hit region around the vertical line so grabbing
    is forgiving. */
