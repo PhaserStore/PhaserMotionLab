@@ -11,7 +11,7 @@
        we expose in the Font Weight dropdown so we don't inflate the
        initial download. -->
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&family=Michroma&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=phaser-sharp-orange-2" />
+  <link rel="stylesheet" href="style.css?v=sharp-orange-v3" />
   <!-- GSAP optional (preset intro pop). App runs fully without it. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <!-- ============================================================
@@ -1014,29 +1014,21 @@ Shift+F — Fit timeline · F — Fit canvas">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="focusHint">Focus mode — press H to show timeline</div>
 
-  <!-- Keep every range track in sync with its thumb, including Mixer and Timeline Zoom. -->
-  <script>
-  (() => {
-    function paintRange(el) {
-      if (!(el instanceof HTMLInputElement) || el.type !== 'range') return;
-      const min = Number(el.min || 0);
-      const max = Number(el.max || 100);
-      const value = Number(el.value);
-      if (![min, max, value].every(Number.isFinite)) return;
-      const pct = max > min ? Math.max(0, Math.min(100, (value - min) / (max - min) * 100)) : 0;
-      el.style.setProperty('--pct', pct + '%');
-    }
-    const paintAll = () => document.querySelectorAll('input[type="range"]').forEach(paintRange);
-    document.addEventListener('input', e => paintRange(e.target), true);
-    document.addEventListener('change', e => paintRange(e.target), true);
-    // Other editor code can set .value programmatically without firing input.
-    // Refresh at a modest interval so those updates remain visually synchronized.
-    document.addEventListener('DOMContentLoaded', () => {
-      paintAll();
-      setInterval(paintAll, 250);
-    });
-  })();
-  </script>
+<script>
+(() => {
+  function syncSlider(el) {
+    if (!(el instanceof HTMLInputElement) || el.type !== 'range') return;
+    const min = Number(el.min || 0), max = Number(el.max || 100), val = Number(el.value);
+    if (![min,max,val].every(Number.isFinite)) return;
+    const pct = max > min ? Math.max(0,Math.min(100,100*(val-min)/(max-min))) : 0;
+    el.style.setProperty('--pct', pct + '%');
+  }
+  const syncAll = () => document.querySelectorAll('input[type="range"]').forEach(syncSlider);
+  document.addEventListener('input', e => syncSlider(e.target), true);
+  document.addEventListener('change', e => syncSlider(e.target), true);
+  document.addEventListener('DOMContentLoaded', () => { syncAll(); setInterval(syncAll, 250); });
+})();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
