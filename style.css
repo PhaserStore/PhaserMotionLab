@@ -927,7 +927,9 @@ body.focus-mode .status-bar { display: none !important; }
 .tl-empty { padding: 14px 16px; font-size: 12px; color: var(--text-3); line-height: 1.55; }
 .tl-track { position: relative; height: 40px; border-bottom: 1px solid var(--border); display: flex; align-items: center; }
 .tl-track:hover { background: rgba(255,255,255,0.015); }
-.tl-track-label { position: absolute; left: 10px; font-size: 11px; color: var(--text-2); z-index: 2; pointer-events: none; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+.tl-track-label { position: absolute; left: 10px; font-size: 11px; color: var(--text-2); z-index: 2; pointer-events: none; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: none; }
+/* Hide duplicate track caption when a clip already has its own label. */
+.tl-track:has(.tl-clip) > .tl-track-label { display: none; }
 /* PHASER TIMELINE LAYER BARS - flat palette, compact AE-inspired styling.
    Existing JS interactions and 40px track geometry are preserved.
    The default clip is orange (images/media); type-specific classes override it. */
@@ -936,7 +938,7 @@ body.focus-mode .status-bar { display: none !important; }
 .tl-clip {
   --clip-color: #376B9A;
   position: absolute; height: 20px; border-radius: 0;
-  background: var(--clip-color); border: 1px solid rgba(0,0,0,.32);
+  background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); border: 1px solid rgba(0,0,0,.32);
   color: #fff; cursor: grab; display: flex; align-items: center;
   overflow: hidden; transition: filter var(--fast), box-shadow var(--fast);
 }
@@ -947,20 +949,20 @@ body.focus-mode .status-bar { display: none !important; }
   font-size: 10px; color: #fff; padding: 0 9px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   pointer-events: none; font-weight: 600; line-height: 1.2;
-  text-shadow: 0 1px 1px rgba(0,0,0,.35);
+  text-shadow: none;
 }
 /* Color roles. Classes must be present on the clip for the role to apply. */
-.tl-clip.video { --clip-color: #8B2E25; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
-.tl-clip.image, .tl-clip.media { --clip-color: #376B9A; background: var(--clip-color); }
-.tl-clip.audio, .tl-clip.audio.music { --clip-color: #A58B46; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
+.tl-clip.video { --clip-color: #8B2E25; background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); border-color: rgba(0,0,0,.32); }
+.tl-clip.image, .tl-clip.media { --clip-color: #376B9A; background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); }
+.tl-clip.audio, .tl-clip.audio.music { --clip-color: #B59745; background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); border-color: rgba(0,0,0,.32); }
 .tl-clip.text, .tl-clip.title { --clip-color: #7775A1; }
-.tl-clip.shape, .tl-clip.solid { --clip-color: #458C79; background: var(--clip-color); }
+.tl-clip.shape, .tl-clip.solid, .tl-clip.rectangle, .tl-clip.object { --clip-color: #438B65; background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); }
 .tl-clip.adjustment, .tl-clip.grade { --clip-color: #347F91; }
-.tl-clip.fx, .tl-clip.effect { --clip-color: #586DAD; }
+.tl-clip.fx, .tl-clip.effect { --clip-color: #C58D35; background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); }
 .tl-clip.composition, .tl-clip.comp { --clip-color: #344C83; }
 .tl-clip.marker, .tl-clip.other { --clip-color: #061A40; }
-.tl-clip.audio.sfx { --clip-color: #586DAD; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
-.tl-clip.audio.voice { --clip-color: #7775A1; background: var(--clip-color); border-color: rgba(0,0,0,.32); }
+.tl-clip.audio.sfx { --clip-color: #C58D35; background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); border-color: rgba(0,0,0,.32); }
+.tl-clip.audio.voice { --clip-color: #7775A1; background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); border-color: rgba(0,0,0,.32); }
 .tl-audio-tracks .tl-track { background: rgba(0,0,0,.14); }
 .tl-clip.audio.muted { background: #1F2937; border-color: #1F2937; opacity: .55; filter: none; }
 /* Visual handles stay subtle but retain their original 14px hit areas. */
@@ -972,8 +974,8 @@ body.focus-mode .status-bar { display: none !important; }
 .tl-clip.selected > .tl-handle { background: rgba(255,255,255,.2); }
 .tl-handle:hover { background: rgba(255,255,255,.28); }
 /* Compact event bars keep their special placement and hit targets. */
-.tl-clip.event { --clip-color: #586DAD; height: 14px; top: 22px;
-  background: var(--clip-color); border-color: rgba(0,0,0,.32); border-radius: 0; }
+.tl-clip.event { --clip-color: #C58D35; height: 14px; top: 22px;
+  background: color-mix(in srgb, var(--clip-color) calc(100% - var(--layer-lighten, 0%)), white var(--layer-lighten, 0%)); border-color: rgba(0,0,0,.32); border-radius: 0; }
 .tl-clip.event .tl-handle { width: 10px; }
 .tl-clip.event .tl-clip-label { font-size: 9px; padding: 0 5px; }
 .tl-clip.event.disabled { background: #1F2937; border-color: #1F2937; opacity: .5; filter: none; }
