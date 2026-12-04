@@ -17,6 +17,8 @@
   --text-2:        #8B8B96;
   --text-3:        #5B5B65;
   --accent:        #7A5CFF;
+  --slider-orange: #FF6A00;
+  --slider-track: #555555;
   --accent-2:      #9C86FF;
   --accent-soft:   rgba(122,92,255,0.14);
   --accent-glow:   rgba(122,92,255,0.4);
@@ -432,10 +434,33 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
 /* v18.8: snap-indicator flash on the playhead line while a clip is
    dragging and hits a magnetic target */
 .tl-playhead.snap-hit { box-shadow: 0 0 0 2px var(--accent); }
-.control input[type="range"] { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 0; cursor: pointer; background: linear-gradient(to right, var(--accent) 0%, var(--accent-2) var(--pct,50%), var(--panel-3) var(--pct,50%), var(--panel-3) 100%); }
-.control input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-1), 0 0 0 1px rgba(0,0,0,0.25); transition: transform var(--fast), box-shadow var(--fast); }
-.control input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.18); box-shadow: 0 0 0 6px var(--accent-soft); }
-.control input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border: none; border-radius: 50%; background: #fff; box-shadow: var(--shadow-1); }
+/* Sharp orange sliders: orange progress, dark gray remaining track, square handle. */
+.control input[type="range"],
+.tl-zoom input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  height: 5px; border-radius: 0; cursor: pointer;
+  background: linear-gradient(to right, var(--slider-orange) 0%, var(--slider-orange) var(--pct, 50%), var(--slider-track) var(--pct, 50%), var(--slider-track) 100%);
+  outline: none;
+}
+.control input[type="range"] { grid-column: 1 / -1; }
+.control input[type="range"]::-webkit-slider-thumb,
+.tl-zoom input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px; border: 0; border-radius: 0;
+  background: var(--slider-orange); box-shadow: none;
+  transition: transform var(--fast);
+}
+.control input[type="range"]::-moz-range-thumb,
+.tl-zoom input[type="range"]::-moz-range-thumb {
+  width: 20px; height: 20px; border: 0; border-radius: 0;
+  background: var(--slider-orange); box-shadow: none;
+}
+.control input[type="range"]::-webkit-slider-thumb:hover,
+.tl-zoom input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.08); }
+.control input[type="range"]::-moz-range-progress,
+.tl-zoom input[type="range"]::-moz-range-progress { background: var(--slider-orange); height: 5px; }
+.control input[type="range"]::-moz-range-track,
+.tl-zoom input[type="range"]::-moz-range-track { background: var(--slider-track); height: 5px; }
 
 .prop-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .color-cell { display: flex; align-items: center; gap: 9px; }
@@ -948,7 +973,7 @@ body.focus-mode .status-bar { display: none !important; }
 .tl-clip.audio.voice { background: linear-gradient(180deg, rgba(110,231,168,0.55), rgba(60,180,120,0.32)); border-color: var(--good); }
 .tl-clip.audio.muted { opacity: 0.35; filter: grayscale(0.4); }
 
-.tl-playhead { position: absolute; top: 28px; bottom: 0; width: 1.5px; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-glow); left: 0; z-index: 3; pointer-events: none; }
+.tl-playhead { position: absolute; top: 28px; bottom: 0; width: 1.5px; background: var(--slider-orange); box-shadow: 0 0 10px rgba(255,106,0,0.25); left: 0; z-index: 3; pointer-events: none; }
 /* v19.30: floating time badge on the playhead — shows current
    playhead position at all times so users have precision feedback
    without looking at the toolbar timecode input. */
@@ -970,7 +995,7 @@ body.focus-mode .status-bar { display: none !important; }
    pseudo-element itself gets pointer-events auto because the parent
    is disabled (line above) to let clicks pass through the vertical
    line down to the tracks. */
-.tl-playhead::before { content: ""; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-glow); pointer-events: auto; cursor: grab; }
+.tl-playhead::before { content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 0; background: var(--slider-orange); box-shadow: 0 0 10px rgba(255,106,0,0.25); pointer-events: auto; cursor: grab; }
 .tl-playhead.is-scrubbing::before { cursor: grabbing; transform: translateX(-50%) scale(1.15); }
 /* Wider invisible hit region around the vertical line so grabbing
    is forgiving. */
@@ -978,7 +1003,7 @@ body.focus-mode .status-bar { display: none !important; }
 .tl-ruler { cursor: crosshair; }
 
 .tl-zoom { display: flex; align-items: center; gap: 6px; }
-.tl-zoom input[type=range] { width: 110px; accent-color: var(--accent); }
+.tl-zoom input[type=range] { width: 110px; accent-color: var(--slider-orange); }
 
 /* SFX library list */
 .sfx-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
